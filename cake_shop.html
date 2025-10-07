@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cake Shop</title>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    header {
+      background-color: #c0392b;
+      color: white;
+      padding: 15px 0;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .cake-container {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .cake-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+      padding: 10px;
+      width: 220px;
+      text-align: center;
+    }
+
+    .cake-card img {
+      width: 100%;
+      height: 150px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .cake-card p {
+      margin: 10px 0;
+      font-weight: 500;
+    }
+
+    h2 {
+      margin-top: 40px;
+      color: #2980b9;
+    }
+
+    .order-form {
+      background: white;
+      width: 400px;
+      margin: 20px auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 25px;
+      text-align: left;
+    }
+
+    .order-form label {
+      font-weight: bold;
+    }
+
+    .order-form input {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      background-color: #2980b9;
+      color: white;
+      border: none;
+      padding: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .btn:hover {
+      background-color: #21618c;
+    }
+
+    .bill {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .total {
+      background-color: #27ae60;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>CAKE SHOP</header>
+
+  <div class="cake-container">
+    <div class="cake-card">
+      <img src="https://ichef.bbci.co.uk/food/ic/food_16x9_1600/recipes/rainbow_cake_20402_16x9.jpg" alt="Rainbow Cake">
+      <p>Rainbow Cake — Rs. 300</p>
+    </div>
+    <div class="cake-card">
+      <img src="https://static.toiimg.com/thumb/53096885.cms?imgsize=1572013&width=800&height=800" alt="Chocolate Cake">
+      <p>Chocolate Cake — Rs. 200</p>
+    </div>
+    <div class="cake-card">
+      <img src="data:image/jpeg;base64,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" alt="Red Velvet Cake">
+      <p>Red Velvet Cake — Rs. 250</p>
+    </div>
+    <div class="cake-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQS4uO5QGgQHhwmwOIYUS4Q68t8UOmkFHPMkg&s" alt="Black Forest Cake">
+      <p>Black Forest Cake — Rs. 350</p>
+    </div>
+  </div>
+
+  <h2>Order Cake</h2>
+
+  <div class="order-form">
+    <label>Rainbow Cake (Quantity)</label>
+    <input type="number" id="rainbow" value="0" min="0">
+
+    <label>Chocolate Cake (Quantity)</label>
+    <input type="number" id="chocolate" value="0" min="0">
+
+    <label>Red Velvet Cake (Quantity)</label>
+    <input type="number" id="redvelvet" value="0" min="0">
+
+    <label>Black Forest Cake (Quantity)</label>
+    <input type="number" id="blackforest" value="0" min="0">
+
+    <button class="btn" id="placeOrder">Place Order</button>
+
+    <div class="bill">
+      <p id="message"></p>
+      <p class="total" id="totalPrice" style="display:none;"></p>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      $("#placeOrder").click(function() {
+        let rainbow = parseInt($("#rainbow").val()) || 0;
+        let chocolate = parseInt($("#chocolate").val()) || 0;
+        let redvelvet = parseInt($("#redvelvet").val()) || 0;
+        let blackforest = parseInt($("#blackforest").val()) || 0;
+
+        // Prices
+        let total = (rainbow * 300) + (chocolate * 200) + (redvelvet * 250) + (blackforest * 350);
+
+        if (total > 0) {
+          $("#message").html("Purchase Order Bill!!!");
+          $("#totalPrice").html("Total Price: Rs. " + total).show();
+        } else {
+          $("#message").html("Please enter quantity for at least one cake!");
+          $("#totalPrice").hide();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
